@@ -94,9 +94,11 @@ Before you begin, ensure you have the following installed:
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/afaryab/learn-ai-training.git
+   git clone <repository-url>
    cd learn-ai-training
    ```
+   
+   Replace `<repository-url>` with your repository URL.
 
 2. **Navigate to the frontend directory:**
    ```bash
@@ -238,12 +240,20 @@ Before you begin, ensure you have the following installed:
    ```
 
 3. **Start the backend server:**
+   
+   Depending on your backend framework, use one of the following commands:
+   
    ```bash
-   python app.py
-   # or
+   # For Flask applications
    flask run
    # or
-   uvicorn main:app --reload  # if using FastAPI
+   python app.py
+   
+   # For FastAPI applications
+   uvicorn main:app --reload
+   
+   # For other Python applications
+   python server.py  # or your main server file
    ```
 
 4. **Verify the backend is running:**
@@ -275,17 +285,40 @@ Before you begin, ensure you have the following installed:
      ```
 
 2. **Upload Training Data:**
+   
+   Use the OpenAI CLI or API to upload your training data:
+   
+   ```bash
+   # Using OpenAI CLI
+   openai api files.create -f path/to/training_data.jsonl -p fine-tune
+   ```
+   
+   Or use your backend scripts if available:
    ```bash
    cd backend
    python scripts/upload_training_data.py --file path/to/training_data.jsonl
    ```
 
 3. **Start Fine-Tuning:**
+   
+   ```bash
+   # Using OpenAI CLI
+   openai api fine_tunes.create -t file-xxxxx -m gpt-3.5-turbo
+   ```
+   
+   Or use your backend scripts if available:
    ```bash
    python scripts/fine_tune_model.py --training-file file-xxxxx --model gpt-3.5-turbo
    ```
 
 4. **Monitor Training Progress:**
+   
+   ```bash
+   # Using OpenAI CLI
+   openai api fine_tunes.get -i ftjob-xxxxx
+   ```
+   
+   Or use your backend scripts if available:
    ```bash
    python scripts/check_fine_tune_status.py --job-id ftjob-xxxxx
    ```
@@ -428,7 +461,7 @@ Contributions are welcome! Please follow these steps:
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is open source. Please check the repository for license details.
 
 ## Support
 
